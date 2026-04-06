@@ -14,6 +14,7 @@ app.add_middleware(
 
 app.include_router(analyze.router, prefix="/api")
 
-@app.get("/")
-def root():
-    return {"status": "ok"}
+@app.get("/run")
+def run():
+    main()  # 기존 함수 그대로 호출
+    return {"status": "done"}
